@@ -1,5 +1,5 @@
-Welcome to the javaweb wiki!
-1. 用户权限系统
+Welcome to the javaweb wiki!<br/>
+1. 用户权限系统<br/>
    采用开源shiro框架进行鉴权和授权。
    登录/登出： SecurityUtils.login()和SecurityUtils.logout()。
    // TODO: 登录登出时，session、cookies的设置
