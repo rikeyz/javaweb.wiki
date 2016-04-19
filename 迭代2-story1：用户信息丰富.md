@@ -7,4 +7,4 @@
 
 ## **方案**
 1. 在用户注册的过程中生成salt，随机生成salt。利用salt跟密码，计算出加密后的密码，写入数据库。<br/>
-2. 修改shiro的spring配置，将JdbcRealm改为自己实现的ShiroDbRealm，从用户数据库中读取出用户密码和salt。写入SimpleAuthenticationInfo中，密码CredentialsMatcher改为HashedCredentialsMatcher，该matcher自己会按照hash的方式来校验密码<br/>
+2. 修改shiro的spring配置，将JdbcRealm改为自己实现的ShiroDbRealm，从用户数据库中读取出用户密码和salt。写入SimpleAuthenticationInfo中，同时将User对象也传递给它。密码CredentialsMatcher改为HashedCredentialsMatcher，该matcher自己会按照hash的方式来校验密码<br/>
