@@ -31,8 +31,7 @@ Welcome to the javaweb wiki!<br/>
         <property name="maxUploadSize" value="102400000"/>
     </bean>
     3.2 代码中
-
-    @RequestMapping(value = "/uploadImage", method = RequestMethod.POST)
+        @RequestMapping(value = "/uploadImage", method = RequestMethod.POST)
     @ResponseBody
     public Map<String, String> uploadImage(@RequestParam("imageFile")MultipartFile file, HttpServletRequest request,
                               HttpServletResponse response, HttpSession session) {
@@ -57,6 +56,7 @@ Welcome to the javaweb wiki!<br/>
         result.put("msg", "no file uploaded");
         return result;
     }
+    
     3.3 前端页面
         function ajaxFileUpload() {
             var formData = new FormData($( "#uploadForm" )[0]);
