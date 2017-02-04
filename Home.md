@@ -97,3 +97,8 @@ Welcome to the javaweb wiki!<br/>
 
    注意： location后面跟的是url，是重定向的地址，所以还要在contoller中实现一个url为/404.html的controller。
   
+5. 图片下载
+   设置contentType image/jpeg，这样浏览器就只展示，而不是下载了
+   @PathVariable 需要加上正则表达式，才能够将文件名中的其他字符获取出来，否则springmvc会将特殊字符后面的字符截断
+   @RequestMapping(value = "/getImage/{filename:[a-zA-Z0-9_\\\\.]+}", method = RequestMethod.GET)
+    public void getImage(@PathVariable("filename")String fileName, HttpServletResponse response) 
