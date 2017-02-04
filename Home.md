@@ -6,6 +6,7 @@ Welcome to the javaweb wiki!<br/>
    用户注册，自己实现注册页面和注册的controller，调用鉴权的相同加密算法计算加密password存储值，写入数据库。<br/>
 
 2. 国际化：
+   2.1
    只需要在springmvc的配置文件中加上国际化的配置就可以了
    <bean id="messageSource" class="org.springframework.context.support.ReloadableResourceBundleMessageSource">
         <property name="basenames">
@@ -23,6 +24,9 @@ Welcome to the javaweb wiki!<br/>
     </mvc:interceptors>
     <bean id="localeResolver" class="org.springframework.web.servlet.i18n.SessionLocaleResolver"/>
    在Velocity的模板中使用#springMessage('code')来获取对应的国际化字符串。
+   2.2 国际化资源文件
+       在配置中的resourcelist中指定的value是个前缀，国际化的管理工具去找资源时，会以这个前缀，加上"_",再加上语言名去寻找文件。
+       如上例中是classpath:/i18n/messages， 假如是以中文访问，则语言名为zh_CN，则会到类路径下去寻找/i18n/messages_zh_CN.properties的文件，如果没找到，会去找/i18n/messages_zh_CN.xml。（先properties后xml）
 
 3. 文件上传：
    3.1 在spring配置文件中添加multipartResolver：
@@ -83,3 +87,13 @@ Welcome to the javaweb wiki!<br/>
                 }
             });
         }
+
+4. 自定义错误页面
+   web.xml中定义
+   <error-page>
+        <error-code>404</error-code>
+        <location>/404.html</location>
+    </error-page>
+
+   注意： location后面跟的是url，是重定向的地址，所以还要在contoller中实现一个url为/404.html的controller。
+  
